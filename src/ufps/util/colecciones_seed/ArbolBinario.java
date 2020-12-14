@@ -72,6 +72,13 @@ public class ArbolBinario<T>
     
     
     
+    public String getLukasiewicz()
+    {
+    return "";
+    }
+    
+    
+    
     /**
      * Obtiene la información de las hojas que están a la derecha, por ejemplo:
      *   5       
@@ -85,10 +92,21 @@ public class ArbolBinario<T>
      */
     public String getInfoHojasDerechas()
     {
-    return "";
+    return this.getInfoHojasNodosDerecha(this.raiz);
     }
     
-    
+    private String getInfoHojasNodosDerecha(NodoBin<T> r)
+    {
+       if(r==null) 
+           return "";
+              
+       String info="";
+       if(r.getDer() != null && this.esHoja(r.getDer()))
+           info=r.getDer().getInfo().toString()+",";
+       
+     
+        return (info+this.getInfoHojasNodosDerecha(r.getIzq())+this.getInfoHojasNodosDerecha(r.getDer()));
+    }
     
     
     /**

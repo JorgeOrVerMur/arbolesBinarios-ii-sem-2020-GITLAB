@@ -35,6 +35,7 @@ public class TestArbolBinario {
         System.out.println("El árbol tiene :"+myArbol.getCantidadHojas()+" hojas");
         System.out.println("El árbol tiene las siguientes hojas:"+myArbol.getHojas());
         System.out.println("El árbol tiene las siguientes nodos ramas:"+myArbol.getInfoNodosRamas());
+        System.out.println("El árbol tiene las siguientes hojas derechas:"+myArbol.getInfoHojasDerechas());
     }
     
 }
