@@ -1,6 +1,6 @@
 /**
  * ---------------------------------------------------------------------
- * $Id: ArbolBin.java,v 2.0 2013/08/23 
+ * $Id: ArbolBin.java,v 3.0 2013/08/23 
  * Universidad Francisco de Paula Santander 
  * Programa Ingenieria de Sistemas
  *
@@ -14,7 +14,7 @@ package ufps.util.colecciones_seed;
  * Implementacion de Clase que contiene la informacion de los Nodos de Arbol Binario.
  * @param <T> Tipo de datos a almacenar en el Nodo.
  * @author Marco Adarme
- * @version 2.0
+ * @version 3.0
  */
 public class NodoBin<T>{
     

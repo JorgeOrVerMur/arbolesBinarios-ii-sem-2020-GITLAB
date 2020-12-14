@@ -70,6 +70,27 @@ public class ArbolBinario<T>
         return raiz;
     }
     
+    
+    
+    /**
+     * Obtiene la información de las hojas que están a la derecha, por ejemplo:
+     *   5       
+        / \   
+       /   \  
+       1   6   
+          / \ 
+          2 4 
+     *  retornaría: 4
+     * @return un String con las hojas derechas
+     */
+    public String getInfoHojasDerechas()
+    {
+    return "";
+    }
+    
+    
+    
+    
     /**
      * Metodo que permite modificar la raiz del Arbol Binario. <br>
      * <b>post: </b> Se modifico la raiz del Arbol Binario.<br>
@@ -79,6 +100,102 @@ public class ArbolBinario<T>
         this.raiz = raiz;
     }
         
+    
+    
+    /**
+     * Obtiene la información de las hojas (Decorador)
+     * @return un String con el info de las hojas
+     */
+    public String getInfoNodosRamas()
+    {
+    
+        return this.getInfoNodosRamas(raiz);
+    }
+    
+    
+    
+    private String getInfoNodosRamas(NodoBin<T> r)
+    {
+     //Caso base: 
+       if(r==null) 
+           return "";
+              
+       String info="";
+       if(!this.esHoja(r))
+           info=r.getInfo().toString()+",";
+       
+     //Llamado a la recursión: 
+    return (info+this.getInfoNodosRamas(r.getIzq())+this.getInfoNodosRamas(r.getDer()));
+    }
+    
+    
+    
+    
+    /**
+     * Obtiene la información de las hojas (Decorador)
+     * @return un String con el info de las hojas
+     */
+    public String getHojas()
+    {
+    
+        return this.getHojas(raiz);
+    }
+    
+    
+    
+    private String getHojas(NodoBin<T> r)
+    {
+     //Caso base: 
+       if(r==null) 
+           return "";
+              
+       String info="";
+       if(this.esHoja(r))
+           info=r.getInfo().toString()+",";
+       
+     //Llamado a la recursión: 
+    return (info+this.getHojas(r.getIzq())+this.getHojas(r.getDer()));
+    }
+    
+    
+    
+    /**
+     * Método que obtiene la cantidad de nodos hojas del árbol binario
+     * @return un entero con la cantidad de hojas
+     */
+    public int getCantidadHojas()
+    {
+    
+        NodoBin<T> r=this.raiz;
+        int cant=this.getCantidadHojas(r);
+        return cant;  // this.getCantidadHojas(this.raiz);
+    }
+    
+    /**
+     *  Método recursivo para contar hojas
+     * @param r de tipo NodoBIn y representa la raíz de cada subárbol
+     * @return un entero con la cantidad de hojas
+     */
+    private int getCantidadHojas(NodoBin<T> r)
+    {
+     //Caso base: 
+       if(r==null) 
+           return 0;
+       int con=0;
+       if(this.esHoja(r))
+           con=1;
+       
+     //Llamado a la recursión: 
+    return (con+this.getCantidadHojas(r.getIzq())+this.getCantidadHojas(r.getDer()));
+    }
+    
+    private boolean esHoja(NodoBin<T> nodo)
+    {
+    
+        return (nodo!=null && nodo.getIzq()==null && nodo.getDer()==null);
+    }
+    
+    
    
     /**
      * Metodo que permite mostrar por consola la informacion del Arbol Binario. <br>
