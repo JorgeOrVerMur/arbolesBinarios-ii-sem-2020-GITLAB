@@ -70,12 +70,162 @@ public class ArbolBinario<T>
         return raiz;
     }
     
+    /**
+     *  Método que resuelve el preorden usando instrucciones iterativas
+     * @return una cadena con el recorrido preOrden del árbol binario
+     */
+    public String getPredorden_Iterativo()
+    {
+    String msg="";
+    NodoBin<T> r=this.raiz;
+    Pila<NodoBin<T>> direcciones=new Pila();
+    while(r!=null)
+        {
+        msg+=r.getInfo().toString()+",";
+        direcciones.apilar(r);
+        r=r.getIzq();
+        }
+    
+    while(!direcciones.esVacia())
+    {
+        r=direcciones.desapilar();
+        r=r.getDer();
+        while(r!=null)
+        {
+            msg+=r.getInfo().toString()+",";
+            direcciones.apilar(r);
+            r=r.getIzq();
+        }
+    }
+    return msg;
+    }
     
     
+    /**
+     *  Método que resuelve el preorden usando instrucciones iterativas
+     * @return una cadena con el recorrido preOrden del árbol binario
+     */
+    public String getIndorden_Iterativo()
+    {
+    String msg="";
+    NodoBin<T> r=this.raiz;
+    Pila<NodoBin<T>> direcciones=new Pila();
+    while(r!=null)
+        {
+        direcciones.apilar(r);
+        r=r.getIzq();
+        }
+    while(!direcciones.esVacia())
+    {
+        r=direcciones.desapilar();
+        msg+=r.getInfo().toString()+",";
+        r=r.getDer();
+        while(r!=null)
+        {
+            direcciones.apilar(r);
+            r=r.getIzq();
+        }
+    }
+    return msg;
+    }
+    
+    
+    
+    public String getElementos_Nivel()
+    {
+    String msg="";
+    NodoBin<T> r=this.raiz;
+    
+    if(r!=null)
+    {
+        Cola<NodoBin<T>> direcciones=new Cola();
+        direcciones.enColar(r);
+        while(!direcciones.esVacia())
+        {
+            r=direcciones.deColar();
+            msg+=r.getInfo().toString()+",";
+            if(r.getIzq()!=null)
+                direcciones.enColar(r.getIzq());
+            if(r.getDer()!=null)
+                direcciones.enColar(r.getDer());
+        }
+        
+    }
+    
+    
+    return msg;
+    }
+    
+    
+    public String getPreorden()
+    {
+    
+        return (this.getPreorden(raiz));
+    }
+    
+    private String getPreorden(NodoBin<T> r)
+    {
+        if(r==null)
+            return "";
+        return (r.getInfo().toString()+","+getPreorden(r.getIzq())+getPreorden(r.getDer()));    
+    }
+    
+    
+    public String getInorden()
+    {
+    
+        return (this.getInorden(raiz));
+    }
+    
+    private String getInorden(NodoBin<T> r)
+    {
+        if(r==null)
+            return "";
+        return (getInorden(r.getIzq())+r.getInfo().toString()+","+getInorden(r.getDer()));    
+    }
+    
+    
+    
+    
+    
+    
+    public String getPostorden()
+    {
+    
+        return (this.getPostorden(raiz));
+    }
+    
+    private String getPostorden(NodoBin<T> r)
+    {
+        if(r==null)
+            return "";
+        return (getPostorden(r.getIzq())+getPostorden(r.getDer())+r.getInfo().toString()+",");    
+    }
+    
+    
+    
+    
+    /**
+     *  Obtiene la codificación  lukasiewicz del árbol
+     * @return un String con el código  lukasiewicz
+     */
     public String getLukasiewicz()
     {
-    return "";
+       
+        return (this.getLucas(raiz));
     }
+    
+       
+    
+    private String getLucas(NodoBin<T> r) {
+        if(r==null) 
+           return "b,";
+              
+       String info="a,";       
+     
+        return (info+this.getLucas(r.getIzq())+this.getLucas(r.getDer()));
+    }
+    
     
     
     
@@ -213,6 +363,19 @@ public class ArbolBinario<T>
         return (nodo!=null && nodo.getIzq()==null && nodo.getDer()==null);
     }
     
+    
+    
+    /**
+     *  Método que evalúa si un elemento existe en el árbol binario
+     * @param info elemento que se desea verificar en el árbol
+     * @return true si está el elemento, false en caso contrario
+     */
+    public boolean estaElemento(T info)
+    {
+        
+        // :)
+        return false;
+    }
     
    
     /**
