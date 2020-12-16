@@ -49,6 +49,8 @@ public class TestArbolBinario {
         System.out.println("El árbol tiene el siguiente recorrido PreOrden Iterativo:"+myArbol.getPredorden_Iterativo());
         System.out.println("El árbol tiene el siguiente recorrido InOrden Iterativo:"+myArbol.getIndorden_Iterativo());
         System.out.println("El árbol tiene los siguientes elementos por niveles:"+myArbol.getElementos_Nivel());
+        System.out.println("Está el elemento 6:"+myArbol.estaElemento(6));
+        System.out.println("Está el elemento 10:"+myArbol.estaElemento(10));
         
     }
     

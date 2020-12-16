@@ -365,6 +365,29 @@ public class ArbolBinario<T>
     
     
     
+    
+    /**
+     * Retorna la descripción del elemento dado los siguiente puntos:
+     * 1. Info es raíz
+     * 2. Info es padre izquierdo o derecho
+     * 3. Info es hijo izquierdo o derecho
+     * 4. Info no existe en el árbol
+     * 5. El árbol es vacíom por lo tanto info no existe
+     * 
+     * Suponga que info SÓLO EXISTE UNA VEZ EN EL ÁRBOL.
+     * 
+     * @param info el elemento a buscar en el árbol
+     * @return un String con la descripción del elemento
+     */
+    
+    public String getDescripcionElemento(T info)
+    {
+    // :)
+    return "";
+    }
+    
+    
+    
     /**
      *  Método que evalúa si un elemento existe en el árbol binario
      * @param info elemento que se desea verificar en el árbol
@@ -374,10 +397,16 @@ public class ArbolBinario<T>
     {
         
         // :)
-        return false;
+        return busquedaElemento(info,this.raiz);
     }
     
-   
+     private boolean busquedaElemento(T info,NodoBin<T> n){
+        if(n==null)
+            return false;
+        if(n.getInfo().equals(info))
+            return true;       
+        return busquedaElemento(info, n.getIzq()) || this.busquedaElemento(info, n.getDer());
+    }
     /**
      * Metodo que permite mostrar por consola la informacion del Arbol Binario. <br>
      * @param n Representa la raiz del ArbolBinario o de alguno de sus subarboles.
